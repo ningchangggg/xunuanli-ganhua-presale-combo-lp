@@ -1,0 +1,76 @@
+{%- comment -%}
+  nl-combo：幹話曆預購兩本組合頁（2026-12-18）的購買區。
+  商品本身是空殼（庫存 0、不可超賣），客人選幹話顏色＋第二本款式，按鈕把兩件真商品帶 __mpb_bundle_id 加進購物車，Grouptify 固定價組合算 $1,916／$1,816。
+  手機版一個月照預購頁現在的送法（不放贈品 SKU）。
+  組合代號每次加入都不同（hash 加 Date.now＋亂數），避免同代號疊數量只收一組。
+{%- endcomment -%}
+{%- case product.handle -%}
+  {%- when 'new2027-幹話預購組合-旅行機票日曆' -%}
+    {%- assign nc_u = 'M31wyiwvzt' -%}{%- assign nc_h2 = '2027旅行機票日曆' -%}{%- assign nc_n2 = '旅行機票日曆' -%}{%- assign nc_l2 = '旅行機票日曆・底座顏色' -%}
+    {%- assign nc_p = 1916 -%}{%- assign nc_o = 1996 -%}{%- assign nc_ph = '手機幹話曆＋手機旅行曆' -%}
+  {%- when 'new2027-幹話預購組合-煦暖手帳' -%}
+    {%- assign nc_u = 'C1LtJaVbqd' -%}{%- assign nc_h2 = '2027-煦暖手帳' -%}{%- assign nc_n2 = '煦暖手帳' -%}{%- assign nc_l2 = '2027 手帳款式' -%}
+    {%- assign nc_p = 1816 -%}{%- assign nc_o = 1896 -%}{%- assign nc_ph = '手機幹話曆' -%}
+  {%- else -%}
+    {%- assign nc_u = 'SBuWxIY5EV' -%}{%- assign nc_h2 = '2027法華日曆' -%}{%- assign nc_n2 = '日日法華曆' -%}{%- assign nc_l2 = '日日法華曆・底座顏色' -%}
+    {%- assign nc_p = 1916 -%}{%- assign nc_o = 1996 -%}{%- assign nc_ph = '手機幹話曆＋手機煦暖曆' -%}
+{%- endcase -%}
+{%- assign nc_g = all_products['presale-new2027-厭世日曆'] -%}
+{%- assign nc_2 = all_products[nc_h2] -%}
+<style>
+.product__info-container .price__badge-sold-out{display:none!important}
+.product__info-container .mpb-offer--volume_discount{display:none!important}
+.product__info-container .price__badge-sale{font-size:0!important}
+.product__info-container .price__badge-sale::after{content:"組合價";font-size:1.2rem;letter-spacing:.08em}
+.product__info-container .price--sold-out.price--on-sale .price__badge-sale{display:inline-block!important}
+.product__info-container .price--on-sale .price-item--sale{color:#BC443C;font-size:2.6rem}
+#nl-combo{margin:1.4rem 0 .4rem;border:1.5px solid rgb(var(--color-foreground));border-radius:12px;background:#fff;padding:1.2rem 1.3rem 1.4rem}
+#nl-combo .nc-ship{background:#2b2622;color:#fff;border-radius:8px;padding:.7rem .9rem;font-size:1.3rem;line-height:1.6}
+#nl-combo .nc-ship b{color:#F5C84B;font-weight:600}
+#nl-combo .nc-title{font-size:1.7rem;line-height:1.45;margin:1rem 0 0;color:rgb(var(--color-foreground))}
+#nl-combo .nc-price{margin-top:.5rem;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+#nl-combo .nc-price b{font-size:2.2rem;color:#BC443C;font-weight:600}
+#nl-combo .nc-price s{font-size:1.3rem;color:rgba(var(--color-foreground),.5)}
+#nl-combo .nc-opts{margin-top:1rem;display:flex;gap:.7rem;flex-direction:column}
+#nl-combo .nc-opts label{font-size:1.2rem;color:rgba(var(--color-foreground),.7);display:flex;flex-direction:column;gap:.25rem}
+#nl-combo .nc-opts select{font:inherit;font-size:1.4rem;padding:.6rem;border:1px solid rgba(var(--color-foreground),.25);border-radius:6px;background:#fff;color:rgb(var(--color-foreground))}
+#nl-combo .nc-btn{margin-top:1.3rem;width:100%}
+#nl-combo .nc-note{font-size:1.2rem;color:rgba(var(--color-foreground),.65);margin:.7rem 0 0;line-height:1.6}
+#nl-combo .nc-err{display:none;color:#BC443C;font-size:1.3rem;margin-top:.6rem}
+</style>
+<div id="nl-combo">
+  <div class="nc-ship">實體兩本 <b>2027/1/20 一起出貨</b><br>等日曆的這一個月，送一個月{{ nc_ph }}先陪你</div>
+  <p class="nc-title">幹話日曆（預購）＋{{ nc_n2 }}</p>
+  <div class="nc-price"><b>${{ nc_p | times: 100 | money_without_currency | remove: '.00' }}</b><s>${{ nc_o | times: 100 | money_without_currency | remove: '.00' }}</s></div>
+  <div class="nc-opts">
+    <label>幹話日曆・底座顏色<select data-k="g">{%- for v in nc_g.variants -%}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %}（售罄）{% endunless %}</option>{%- endfor -%}</select></label>
+    <label>{{ nc_l2 }}<select data-k="s">{%- for v in nc_2.variants -%}<option value="{{ v.id }}"{% unless v.available %} disabled{% endunless %}>{{ v.title | replace: ' / ', '・' }}{% unless v.available %}（售罄）{% endunless %}</option>{%- endfor -%}</select></label>
+  </div>
+  <button type="button" class="nc-btn button button--full-width button--primary">加入購物車</button>
+  <p class="nc-note">台灣免運。兩本實體 2027/1/20 一起出貨。</p>
+  <p class="nc-err" role="alert">加入購物車沒有成功，請再按一次。</p>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('nl-combo'); if(!root||root.dataset.ready) return; root.dataset.ready='1';
+  [].slice.call(root.querySelectorAll('select')).forEach(function(s){if(s.options[s.selectedIndex]&&s.options[s.selectedIndex].disabled){for(var i=0;i<s.options.length;i++){if(!s.options[i].disabled){s.selectedIndex=i;break;}}}});
+  function hashIds(r){
+    if(window.mpb&&typeof window.mpb.hash_variant_ids==='function'){try{return window.mpb.hash_variant_ids(r);}catch(e){}}
+    return Math.random().toString(36).slice(2,12);
+  }
+  function build(){
+    var m=[];
+    [].slice.call(root.querySelectorAll('select[data-k]')).forEach(function(el){var id=Number(el.value);if(id)m.push(id);});
+    var gid='{{ nc_u }}:'+hashIds(m.map(function(x){return x+'x1';}).concat([String(Date.now())+Math.random().toString(36).slice(2,8)]));
+    return m.map(function(id,k){var pr={__mpb_bundle_id:gid};if(k>0)pr.__mpb_bundle_index=String(k);return {id:id,quantity:1,properties:pr};});
+  }
+  var btn=root.querySelector('.nc-btn');
+  btn.addEventListener('click',function(){
+    btn.setAttribute('aria-disabled','true');btn.classList.add('loading');root.querySelector('.nc-err').style.display='none';
+    var base=(window.Shopify&&Shopify.routes&&Shopify.routes.root)||'/';
+    window.fetch(base+'cart/add.js',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({items:build()})})
+      .then(function(r){if(!r.ok)throw new Error('add failed');window.location.href=base+'cart';})
+      .catch(function(){root.querySelector('.nc-err').style.display='block';btn.removeAttribute('aria-disabled');btn.classList.remove('loading');});
+  });
+})();
+</script>
